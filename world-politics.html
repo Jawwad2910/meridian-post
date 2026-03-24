@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>World Politics — Meridian Post</title>
+<meta name="description" content="World Politics coverage from Meridian Post — Elections, governments, international policy and diplomacy."/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+<div id="ticker-placeholder"></div>
+
+<div class="page-hero" style="background:linear-gradient(to bottom,rgba(110,181,255,0.07),transparent);">
+  <div class="page-hero-label">Section</div>
+  <h1>🏛️ World Politics</h1>
+  <p>Elections, governments, diplomacy, and the political forces that shape how the world is governed.</p>
+</div>
+
+<div class="main-content">
+  <div>
+    <div class="section-header">
+      <span class="section-label">All World Politics Stories</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="articles-grid" id="catGrid"></div>
+  </div>
+  <aside class="sidebar">
+    <div class="sidebar-widget">
+      <div class="widget-title">📊 Live Markets</div>
+      <div id="marketWidget"></div>
+    </div>
+    <div class="sidebar-widget">
+      <div class="widget-title">📂 Other Sections</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <a href="geopolitics.html" style="padding:9px 12px;background:var(--surface2);border-radius:5px;text-decoration:none;color:var(--text);font-size:0.82rem;border:1px solid var(--border);transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent2)'" onmouseout="this.style.borderColor='var(--border)'">🌍 Geopolitics</a>
+        <a href="markets.html" style="padding:9px 12px;background:var(--surface2);border-radius:5px;text-decoration:none;color:var(--text);font-size:0.82rem;border:1px solid var(--border);transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--border)'">📈 Markets</a>
+        <a href="tech.html" style="padding:9px 12px;background:var(--surface2);border-radius:5px;text-decoration:none;color:var(--text);font-size:0.82rem;border:1px solid var(--border);transition:border-color 0.2s;" onmouseover="this.style.borderColor='#b47fff'" onmouseout="this.style.borderColor='var(--border)'">💻 Technology</a>
+        <a href="opinion.html" style="padding:9px 12px;background:var(--surface2);border-radius:5px;text-decoration:none;color:var(--text);font-size:0.82rem;border:1px solid var(--border);transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">✍️ Opinion</a>
+      </div>
+    </div>
+    <div class="sidebar-widget">
+      <div class="widget-title">✦ AI Writer</div>
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:14px;line-height:1.6;">Generate a full professional article in seconds.</p>
+      <button class="btn-writer" style="width:100%;padding:11px;" onclick="openWriter()">Open AI Writer</button>
+    </div>
+  </aside>
+</div>
+
+<div id="footer-placeholder"></div>
+<div id="writer-modal-placeholder"></div>
+
+<script src="partials.js"></script>
+<script src="main.js"></script>
+<script>
+document.getElementById('nav-placeholder').innerHTML = getNavHTML('world');
+document.getElementById('ticker-placeholder').innerHTML = getTickerHTML();
+document.getElementById('footer-placeholder').innerHTML = getFooterHTML();
+document.getElementById('writer-modal-placeholder').innerHTML = getWriterModalHTML();
+
+const articles = ARTICLES.filter(a => a.category === 'World Politics');
+document.getElementById('catGrid').innerHTML = articles.map(a => `
+  <div class="card" onclick="goToArticle(${a.id})">
+    <div class="card-img"><div class="card-img-inner" style="background:${a.iconBg}">${a.icon}</div></div>
+    <div class="card-cat ${a.catClass}">${a.category}</div>
+    <div class="card-title">${a.title}</div>
+    <div class="card-excerpt">${a.excerpt}</div>
+    <div class="card-footer"><span class="card-author">J. Asghar</span><span>${a.time} · ${a.read}</span></div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Meridian Post — World News, Geopolitics & Analysis</title>
+<meta name="description" content="Meridian Post covers world politics, geopolitics, stock markets and tech news with sharp analysis. Founded by J. Asghar."/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+<div id="ticker-placeholder"></div>
+
+<!-- HERO -->
+<section style="padding:60px 5vw 44px;border-bottom:1px solid var(--border);animation:fadeUp 0.7s ease both;">
+  <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:10px;" id="heroDate"></div>
+  <span style="display:inline-block;background:var(--accent2);color:#fff;font-size:0.62rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:3px 10px;border-radius:2px;margin-bottom:18px;">Breaking</span>
+
+  <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:44px;align-items:start;" class="hero-grid-resp">
+    <div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3.2rem);font-weight:900;line-height:1.12;letter-spacing:-0.02em;margin-bottom:18px;" onclick="goToArticle(1)" style="cursor:pointer;">
+        The <em style="font-style:italic;color:var(--accent);">New World Order</em> Is Being Written Without the West's Permission
+      </h1>
+      <p style="color:var(--muted);font-size:0.93rem;max-width:480px;margin-bottom:20px;line-height:1.75;">As BRICS expands and the dollar's dominance is quietly questioned, the geopolitical map is being redrawn — not by war, but by economic alliances, energy deals, and diplomatic pivots that Washington is struggling to counter.</p>
+      <div style="display:flex;align-items:center;gap:14px;font-size:0.72rem;color:var(--muted);flex-wrap:wrap;">
+        <span style="color:var(--accent);font-weight:600;">J. Asghar</span>
+        <span>·</span><span>World Politics</span><span>·</span><span>6 min read</span>
+        <span class="live-badge"><span class="live-dot"></span>Live</span>
+        <button onclick="goToArticle(1)" style="background:var(--accent);color:#000;border:none;padding:6px 14px;border-radius:4px;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;margin-left:4px;">Read Full Story →</button>
+      </div>
+    </div>
+    <div style="border-left:1px solid var(--border);padding-left:44px;display:flex;flex-direction:column;gap:18px;" class="hero-side-resp">
+      <div onclick="goToArticle(2)" style="padding-bottom:18px;border-bottom:1px solid var(--border);cursor:pointer;">
+        <div style="font-size:0.6rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:5px;">Geopolitics</div>
+        <div style="font-family:'Playfair Display',serif;font-size:0.97rem;font-weight:700;line-height:1.3;color:var(--text);transition:color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text)'">Iran's Nuclear Talks Enter Critical Phase as Deadline Looms</div>
+        <div style="font-size:0.68rem;color:var(--muted);margin-top:5px;font-family:'DM Mono',monospace;">4h ago</div>
+      </div>
+      <div onclick="goToArticle(9)" style="padding-bottom:18px;border-bottom:1px solid var(--border);cursor:pointer;">
+        <div style="font-size:0.6rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--green);margin-bottom:5px;">Markets</div>
+        <div style="font-family:'Playfair Display',serif;font-size:0.97rem;font-weight:700;line-height:1.3;color:var(--text);transition:color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text)'">Gold Hits Record High as Investors Flee Equity Volatility</div>
+        <div style="font-size:0.68rem;color:var(--muted);margin-top:5px;font-family:'DM Mono',monospace;">3h ago</div>
+      </div>
+      <div onclick="goToArticle(5)" style="cursor:pointer;">
+        <div style="font-size:0.6rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#b47fff;margin-bottom:5px;">Technology</div>
+        <div style="font-family:'Playfair Display',serif;font-size:0.97rem;font-weight:700;line-height:1.3;color:var(--text);transition:color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text)'">The AI Arms Race Has a New Front: Semiconductor Supply Chains</div>
+        <div style="font-size:0.68rem;color:var(--muted);margin-top:5px;font-family:'DM Mono',monospace;">1d ago</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+  <div>
+    <!-- LATEST STORIES -->
+    <div class="section-header">
+      <span class="section-label">Latest Stories</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="articles-grid" id="latestGrid"></div>
+
+    <!-- OPINION PREVIEW -->
+    <div class="section-header" style="margin-top:52px;">
+      <span class="section-label">Opinion — J. Asghar</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="articles-grid" id="opinionGrid"></div>
+
+    <!-- PUBLISHED VIA AI WRITER -->
+    <div id="published-wrapper" style="display:none;margin-top:52px;">
+      <div class="section-header">
+        <span class="section-label">Published via AI Writer</span>
+        <div class="section-line"></div>
+      </div>
+      <div id="published-grid"></div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-widget">
+      <div class="widget-title">📊 Live Markets</div>
+      <div id="marketWidget"></div>
+    </div>
+
+    <div class="sidebar-widget">
+      <div class="widget-title">✍️ Editor's Note</div>
+      <div class="opinion-box">
+        <div class="opinion-text">"The world is not moving toward chaos — it's moving toward a multipolar order that the old powers haven't learned to live in yet."</div>
+        <div class="opinion-sig">— J. Asghar, Founder & Editor</div>
+      </div>
+    </div>
+
+    <div class="sidebar-widget">
+      <div class="widget-title">🔥 Trending</div>
+      <div style="display:flex;flex-direction:column;gap:14px;" id="trendingList"></div>
+    </div>
+
+    <div class="sidebar-widget">
+      <div class="widget-title">🗂️ Sections</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="geopolitics.html" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--surface2);border-radius:6px;text-decoration:none;color:var(--text);font-size:0.83rem;font-weight:500;transition:all 0.2s;border:1px solid var(--border);" onmouseover="this.style.borderColor='var(--accent2)'" onmouseout="this.style.borderColor='var(--border)'">
+          <span>🌍 Geopolitics</span><span style="color:var(--muted);font-size:0.7rem;">→</span>
+        </a>
+        <a href="world-politics.html" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--surface2);border-radius:6px;text-decoration:none;color:var(--text);font-size:0.83rem;font-weight:500;transition:all 0.2s;border:1px solid var(--border);" onmouseover="this.style.borderColor='#6eb5ff'" onmouseout="this.style.borderColor='var(--border)'">
+          <span>🏛️ World Politics</span><span style="color:var(--muted);font-size:0.7rem;">→</span>
+        </a>
+        <a href="markets.html" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--surface2);border-radius:6px;text-decoration:none;color:var(--text);font-size:0.83rem;font-weight:500;transition:all 0.2s;border:1px solid var(--border);" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--border)'">
+          <span>📈 Markets</span><span style="color:var(--muted);font-size:0.7rem;">→</span>
+        </a>
+        <a href="tech.html" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--surface2);border-radius:6px;text-decoration:none;color:var(--text);font-size:0.83rem;font-weight:500;transition:all 0.2s;border:1px solid var(--border);" onmouseover="this.style.borderColor='#b47fff'" onmouseout="this.style.borderColor='var(--border)'">
+          <span>💻 Technology</span><span style="color:var(--muted);font-size:0.7rem;">→</span>
+        </a>
+        <a href="opinion.html" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--surface2);border-radius:6px;text-decoration:none;color:var(--text);font-size:0.83rem;font-weight:500;transition:all 0.2s;border:1px solid var(--border);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+          <span>✍️ Opinion</span><span style="color:var(--muted);font-size:0.7rem;">→</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div id="footer-placeholder"></div>
+<div id="writer-modal-placeholder"></div>
+
+<style>
+@media(max-width:700px){
+  .hero-grid-resp{grid-template-columns:1fr!important;}
+  .hero-side-resp{border-left:none!important;border-top:1px solid var(--border);padding-left:0!important;padding-top:24px!important;}
+}
+</style>
+
+<script src="partials.js"></script>
+<script src="main.js"></script>
+<script>
+document.getElementById('nav-placeholder').innerHTML = getNavHTML('home');
+document.getElementById('ticker-placeholder').innerHTML = getTickerHTML();
+document.getElementById('footer-placeholder').innerHTML = getFooterHTML();
+document.getElementById('writer-modal-placeholder').innerHTML = getWriterModalHTML();
+
+// Build latest stories grid (exclude opinion)
+const latest = ARTICLES.filter(a => a.category !== 'Opinion').slice(0,4);
+document.getElementById('latestGrid').innerHTML = latest.map(a => `
+  <div class="card" onclick="goToArticle(${a.id})">
+    <div class="card-img"><div class="card-img-inner" style="background:${a.iconBg}">${a.icon}</div></div>
+    <div class="card-cat ${a.catClass}">${a.category}</div>
+    <div class="card-title">${a.title}</div>
+    <div class="card-excerpt">${a.excerpt}</div>
+    <div class="card-footer"><span class="card-author">J. Asghar</span><span>${a.time} · ${a.read}</span></div>
+  </div>
+`).join('');
+
+// Opinion grid
+const opinions = ARTICLES.filter(a => a.category === 'Opinion').slice(0,2);
+document.getElementById('opinionGrid').innerHTML = opinions.map(a => `
+  <div class="card" onclick="goToArticle(${a.id})">
+    <div class="card-img"><div class="card-img-inner" style="background:${a.iconBg}">${a.icon}</div></div>
+    <div class="card-cat ${a.catClass}">${a.category}</div>
+    <div class="card-title">${a.title}</div>
+    <div class="card-excerpt">${a.excerpt}</div>
+    <div class="card-footer"><span class="card-author">J. Asghar · Opinion</span><span>${a.time} · ${a.read}</span></div>
+  </div>
+`).join('');
+
+// Trending
+const trending = [1,2,7,5,3];
+document.getElementById('trendingList').innerHTML = trending.map((id,i) => {
+  const a = ARTICLES.find(x => x.id === id);
+  return `<div onclick="goToArticle(${a.id})" style="display:flex;gap:10px;align-items:start;cursor:pointer;" onmouseover="this.querySelector('.tname').style.color='var(--accent)'" onmouseout="this.querySelector('.tname').style.color='var(--text)'">
+    <span style="font-family:'DM Mono',monospace;font-size:1.2rem;color:var(--border);font-weight:700;flex-shrink:0;">0${i+1}</span>
+    <span class="tname" style="font-size:0.8rem;color:var(--text);line-height:1.4;transition:color 0.2s;">${a.title}</span>
+  </div>`;
+}).join('');
+</script>
+</body>
+</html>

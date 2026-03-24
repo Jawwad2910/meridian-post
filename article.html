@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Article — Meridian Post</title>
+<meta name="description" content="Full article from Meridian Post — Independent global news and analysis."/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+<div id="ticker-placeholder"></div>
+
+<div style="max-width:1100px;margin:0 auto;padding:50px 5vw 80px;display:grid;grid-template-columns:1fr 280px;gap:52px;" class="article-layout">
+
+  <!-- ARTICLE -->
+  <div>
+    <a href="javascript:history.back()" class="article-back">← Back</a>
+    <div id="article-cat" class="card-cat" style="margin-bottom:12px;font-size:0.68rem;"></div>
+    <h1 id="article-title" style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;line-height:1.15;letter-spacing:-0.02em;margin-bottom:20px;"></h1>
+    <div id="article-cover" style="width:100%;aspect-ratio:16/7;border-radius:8px;margin-bottom:28px;display:flex;align-items:center;justify-content:center;font-size:5rem;"></div>
+    <div style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);padding:14px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:32px;display:flex;gap:18px;flex-wrap:wrap;">
+      <span style="color:var(--accent);font-weight:600;">J. Asghar</span>
+      <span>Founder & Editor, Meridian Post</span>
+      <span id="article-time"></span>
+    </div>
+    <div id="article-body" style="font-size:1rem;line-height:1.92;color:var(--text);"></div>
+
+    <!-- RELATED ARTICLES -->
+    <div style="margin-top:52px;padding-top:32px;border-top:1px solid var(--border);">
+      <div class="section-header">
+        <span class="section-label">Related Stories</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="articles-grid" id="relatedGrid"></div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" style="padding-top:60px;">
+    <div class="sidebar-widget">
+      <div class="widget-title">📊 Live Markets</div>
+      <div id="marketWidget"></div>
+    </div>
+    <div class="sidebar-widget">
+      <div class="widget-title">🔥 More to Read</div>
+      <div style="display:flex;flex-direction:column;gap:14px;" id="morelist"></div>
+    </div>
+    <div class="sidebar-widget">
+      <div class="widget-title">✍️ Editor's Note</div>
+      <div class="opinion-box">
+        <div class="opinion-text">"The world is not moving toward chaos — it's moving toward a multipolar order the old powers haven't learned to live in yet."</div>
+        <div class="opinion-sig">— J. Asghar, Editor</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div id="footer-placeholder"></div>
+<div id="writer-modal-placeholder"></div>
+
+<style>
+@media(max-width:900px){
+  .article-layout{grid-template-columns:1fr!important;}
+}
+</style>
+
+<script src="partials.js"></script>
+<script src="main.js"></script>
+<script>
+document.getElementById('nav-placeholder').innerHTML = getNavHTML('');
+document.getElementById('ticker-placeholder').innerHTML = getTickerHTML();
+document.getElementById('footer-placeholder').innerHTML = getFooterHTML();
+document.getElementById('writer-modal-placeholder').innerHTML = getWriterModalHTML();
+
+const id = parseInt(localStorage.getItem('mp-article') || '1');
+const article = ARTICLES.find(a => a.id === id) || ARTICLES[0];
+
+document.title = article.title + ' — Meridian Post';
+document.getElementById('article-cat').textContent = article.category.toUpperCase();
+document.getElementById('article-cat').className = 'card-cat ' + article.catClass;
+document.getElementById('article-title').textContent = article.title;
+document.getElementById('article-cover').style.background = article.iconBg;
+document.getElementById('article-cover').textContent = article.icon;
+document.getElementById('article-time').textContent = article.time + ' · ' + article.read + ' read';
+
+// Body
+document.getElementById('article-body').innerHTML = article.body.map((p,i) =>
+  `<p style="${i===0?'font-size:1.1rem;':''}margin-bottom:22px;">${p}</p>`
+).join('');
+
+// Related
+const related = ARTICLES.filter(a => a.id !== id && (a.category === article.category)).slice(0,2);
+const fallback = ARTICLES.filter(a => a.id !== id && a.id > 3).slice(0,2);
+const toShow = related.length >= 2 ? related : [...related, ...fallback].slice(0,2);
+document.getElementById('relatedGrid').innerHTML = toShow.map(a => `
+  <div class="card" onclick="goToArticle(${a.id})">
+    <div class="card-img"><div class="card-img-inner" style="background:${a.iconBg}">${a.icon}</div></div>
+    <div class="card-cat ${a.catClass}">${a.category}</div>
+    <div class="card-title">${a.title}</div>
+    <div class="card-excerpt">${a.excerpt}</div>
+    <div class="card-footer"><span class="card-author">J. Asghar</span><span>${a.time}</span></div>
+  </div>
+`).join('');
+
+// More list
+const more = ARTICLES.filter(a => a.id !== id).slice(0,4);
+document.getElementById('morelist').innerHTML = more.map(a => `
+  <div onclick="goToArticle(${a.id})" style="cursor:pointer;padding-bottom:12px;border-bottom:1px solid var(--border);" onmouseover="this.querySelector('.mt').style.color='var(--accent)'" onmouseout="this.querySelector('.mt').style.color='var(--text)'">
+    <div style="font-size:0.58rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:4px;" class="${a.catClass}">${a.category}</div>
+    <div class="mt" style="font-family:'Playfair Display',serif;font-size:0.85rem;font-weight:700;line-height:1.3;color:var(--text);transition:color 0.2s;">${a.title}</div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Markets — Meridian Post</title>
+<meta name="description" content="Stock market and financial news from Meridian Post — Analysis of global markets, stocks, commodities and currencies."/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+<div id="ticker-placeholder"></div>
+
+<div class="page-hero" style="background:linear-gradient(to bottom,rgba(76,175,125,0.08),transparent);">
+  <div class="page-hero-label">Section</div>
+  <h1>📈 Markets</h1>
+  <p>Stocks, commodities, currencies, and the economic forces driving global financial markets.</p>
+</div>
+
+<!-- LIVE MARKET TABLE -->
+<div style="padding:0 5vw 40px;">
+  <div class="section-header" style="margin-top:40px;">
+    <span class="section-label">Live Market Overview</span>
+    <div class="section-line"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:48px;" id="marketCards"></div>
+</div>
+
+<div class="main-content">
+  <div>
+    <div class="section-header">
+      <span class="section-label">Markets Analysis</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="articles-grid" id="catGrid"></div>
+  </div>
+  <aside class="sidebar">
+    <div class="sidebar-widget">
+      <div class="widget-title">💹 Detailed Markets</div>
+      <div id="marketWidget"></div>
+    </div>
+    <div class="sidebar-widget">
+      <div class="widget-title">📂 Other Sections</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <a href="geopolitics.html" style="padding:9px 12px;background:var(--surface2);border-radius:5px;text-decoration:none;color:var(--text);font-size:0.82rem;border:1px solid var(--border);transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent2)'" onmouseout="this.style.borderColor='var(--border)'">🌍 Geopolitics</a>
+        <a href="world-politics.html" style="padding:9px 12px;background:var(--surface2);border-radius:5px;text-decoration:none;color:var(--text);font-size:0.82rem;border:1px solid var(--border);transition:border-color 0.2s;" onmouseover="this.style.borderColor='#6eb5ff'" onmouseout="this.style.borderColor='var(--border)'">🏛️ World Politics</a>
+        <a href="tech.html" style="padding:9px 12px;background:var(--surface2);border-radius:5px;text-decoration:none;color:var(--text);font-size:0.82rem;border:1px solid var(--border);transition:border-color 0.2s;" onmouseover="this.style.borderColor='#b47fff'" onmouseout="this.style.borderColor='var(--border)'">💻 Technology</a>
+        <a href="opinion.html" style="padding:9px 12px;background:var(--surface2);border-radius:5px;text-decoration:none;color:var(--text);font-size:0.82rem;border:1px solid var(--border);transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">✍️ Opinion</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div id="footer-placeholder"></div>
+<div id="writer-modal-placeholder"></div>
+
+<script src="partials.js"></script>
+<script src="main.js"></script>
+<script>
+document.getElementById('nav-placeholder').innerHTML = getNavHTML('markets');
+document.getElementById('ticker-placeholder').innerHTML = getTickerHTML();
+document.getElementById('footer-placeholder').innerHTML = getFooterHTML();
+document.getElementById('writer-modal-placeholder').innerHTML = getWriterModalHTML();
+
+const markets = [
+  {name:'S&P 500',val:'5,480.32',chg:'+0.62%',up:true,sub:'US Stocks'},
+  {name:'NASDAQ',val:'17,890.11',chg:'+0.88%',up:true,sub:'US Tech'},
+  {name:'DOW JONES',val:'42,311.50',chg:'-0.14%',up:false,sub:'US Blue Chip'},
+  {name:'NIFTY 50',val:'23,412',chg:'+0.45%',up:true,sub:'India'},
+  {name:'SENSEX',val:'77,102',chg:'+0.38%',up:true,sub:'India'},
+  {name:'Gold /oz',val:'$3,124',chg:'+1.2%',up:true,sub:'Commodity'},
+  {name:'Crude WTI',val:'$74.30',chg:'-0.8%',up:false,sub:'Oil'},
+  {name:'Bitcoin',val:'$87,440',chg:'+2.1%',up:true,sub:'Crypto'},
+  {name:'ETH',val:'$3,210',chg:'+1.4%',up:true,sub:'Crypto'},
+  {name:'Silver /oz',val:'$32.80',chg:'+0.9%',up:true,sub:'Commodity'},
+  {name:'USD/INR',val:'₹83.42',chg:'+0.1%',up:false,sub:'Currency'},
+  {name:'EUR/USD',val:'1.0831',chg:'-0.3%',up:false,sub:'Currency'},
+];
+
+document.getElementById('marketCards').innerHTML = markets.map(m => `
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:18px;border-top:3px solid ${m.up?'var(--green)':'var(--red)'};">
+    <div style="font-size:0.62rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">${m.sub}</div>
+    <div style="font-size:0.85rem;font-weight:600;color:var(--text);margin-bottom:8px;">${m.name}</div>
+    <div style="font-family:'DM Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--text);">${m.val}</div>
+    <div style="font-family:'DM Mono',monospace;font-size:0.8rem;color:${m.up?'var(--green)':'var(--red)'};margin-top:4px;">${m.up?'▲':'▼'} ${m.chg}</div>
+  </div>
+`).join('');
+
+const articles = ARTICLES.filter(a => a.category === 'Markets');
+document.getElementById('catGrid').innerHTML = articles.map(a => `
+  <div class="card" onclick="goToArticle(${a.id})">
+    <div class="card-img"><div class="card-img-inner" style="background:${a.iconBg}">${a.icon}</div></div>
+    <div class="card-cat ${a.catClass}">${a.category}</div>
+    <div class="card-title">${a.title}</div>
+    <div class="card-excerpt">${a.excerpt}</div>
+    <div class="card-footer"><span class="card-author">J. Asghar</span><span>${a.time} · ${a.read}</span></div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>

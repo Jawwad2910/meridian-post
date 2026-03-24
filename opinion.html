@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Opinion — Meridian Post</title>
+<meta name="description" content="Opinion and analysis by J. Asghar — Founder and Editor of Meridian Post."/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+<div id="ticker-placeholder"></div>
+
+<div class="page-hero" style="background:linear-gradient(to bottom,rgba(232,200,74,0.07),transparent);">
+  <div class="page-hero-label">Opinion & Analysis</div>
+  <h1>✍️ J. Asghar's Column</h1>
+  <p>Personal analysis of geopolitics, world affairs, and ideas that matter. Honest takes, no hedging.</p>
+  <div style="margin-top:20px;padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;max-width:520px;">
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:0.95rem;line-height:1.6;margin-bottom:8px;">"I write because clarity is rare and honesty is rarer. These are my genuine views on a world that rarely gets explained without an agenda."</div>
+    <div style="font-size:0.72rem;color:var(--accent);font-weight:600;">— J. Asghar, Founder & Editor</div>
+  </div>
+</div>
+
+<div class="main-content">
+  <div>
+    <div class="section-header">
+      <span class="section-label">All Opinion Pieces</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="articles-grid" id="catGrid"></div>
+  </div>
+  <aside class="sidebar">
+    <div class="sidebar-widget">
+      <div class="widget-title">About the Editor</div>
+      <div style="text-align:center;padding:12px 0;">
+        <div style="width:64px;height:64px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 12px;">✍️</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:4px;">J. Asghar</div>
+        <div style="font-size:0.72rem;color:var(--accent);font-weight:600;margin-bottom:12px;">Founder & Editor</div>
+        <div style="font-size:0.8rem;color:var(--muted);line-height:1.65;">Independent journalist covering geopolitics, global power shifts, and international affairs. Founded Meridian Post to bring sharp, honest analysis to world events.</div>
+      </div>
+    </div>
+    <div class="sidebar-widget">
+      <div class="widget-title">📊 Live Markets</div>
+      <div id="marketWidget"></div>
+    </div>
+    <div class="sidebar-widget">
+      <div class="widget-title">📂 Other Sections</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <a href="geopolitics.html" style="padding:9px 12px;background:var(--surface2);border-radius:5px;text-decoration:none;color:var(--text);font-size:0.82rem;border:1px solid var(--border);transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent2)'" onmouseout="this.style.borderColor='var(--border)'">🌍 Geopolitics</a>
+        <a href="world-politics.html" style="padding:9px 12px;background:var(--surface2);border-radius:5px;text-decoration:none;color:var(--text);font-size:0.82rem;border:1px solid var(--border);transition:border-color 0.2s;" onmouseover="this.style.borderColor='#6eb5ff'" onmouseout="this.style.borderColor='var(--border)'">🏛️ World Politics</a>
+        <a href="markets.html" style="padding:9px 12px;background:var(--surface2);border-radius:5px;text-decoration:none;color:var(--text);font-size:0.82rem;border:1px solid var(--border);transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--border)'">📈 Markets</a>
+        <a href="tech.html" style="padding:9px 12px;background:var(--surface2);border-radius:5px;text-decoration:none;color:var(--text);font-size:0.82rem;border:1px solid var(--border);transition:border-color 0.2s;" onmouseover="this.style.borderColor='#b47fff'" onmouseout="this.style.borderColor='var(--border)'">💻 Technology</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div id="footer-placeholder"></div>
+<div id="writer-modal-placeholder"></div>
+
+<script src="partials.js"></script>
+<script src="main.js"></script>
+<script>
+document.getElementById('nav-placeholder').innerHTML = getNavHTML('opinion');
+document.getElementById('ticker-placeholder').innerHTML = getTickerHTML();
+document.getElementById('footer-placeholder').innerHTML = getFooterHTML();
+document.getElementById('writer-modal-placeholder').innerHTML = getWriterModalHTML();
+
+const articles = ARTICLES.filter(a => a.category === 'Opinion');
+document.getElementById('catGrid').innerHTML = articles.map(a => `
+  <div class="card" onclick="goToArticle(${a.id})">
+    <div class="card-img"><div class="card-img-inner" style="background:${a.iconBg}">${a.icon}</div></div>
+    <div class="card-cat ${a.catClass}">${a.category}</div>
+    <div class="card-title">${a.title}</div>
+    <div class="card-excerpt">${a.excerpt}</div>
+    <div class="card-footer"><span class="card-author">J. Asghar · Opinion</span><span>${a.time} · ${a.read}</span></div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>
